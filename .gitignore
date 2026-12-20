@@ -30,5 +30,7 @@ desktop.ini
 .vscode/
 *.xlsx
 *.jsonl
+history.json
+.advanced_smart_calculator/
 *.db
 *.sqlite*

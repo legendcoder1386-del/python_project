@@ -1,8 +1,19 @@
+"""Translate physical keys into the shared calculator dispatch API."""
 class KeyboardHandler:
-    """Maps desktop key events into the same calculator input actions."""
-    def __init__(self, dispatch): self.dispatch=dispatch
-    def handle(self, key):
-        if key in "0123456789+-*/().%": self.dispatch(key)
-        elif key in ("Return", "KP_Enter"): self.dispatch("=")
-        elif key=="BackSpace": self.dispatch("⌫")
-        elif key=="Escape": self.dispatch("C")
+    def __init__(self, dispatch):
+        self.dispatch = dispatch
+
+    def handle(self, keysym, char=""):
+        if keysym in ("Return", "KP_Enter"):
+            self.dispatch("=")
+        elif keysym == "BackSpace":
+            self.dispatch("⌫")
+        elif keysym == "Escape":
+            self.dispatch("C")
+        elif char in "0123456789+-*/().%!":
+            self.dispatch(char)
+        elif char == "^":
+            self.dispatch("^")
+        else:
+            return False
+        return True
